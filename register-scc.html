@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register SCC – Muni University</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+:root{--gold:#c9920a;--gold-light:#f0c040;--navy:#080e1c;--cream:#f0e6cc;--muted:#7a6e5f;--error:#e05252;--success:#48bb78;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{min-height:100vh;background:var(--navy);font-family:'EB Garamond',Georgia,serif;color:var(--cream);}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 70% 50% at 20% 80%,#1a3a5c33,transparent 60%),var(--navy);}
+.bg-cross{position:fixed;font-size:500px;color:#c9920a06;top:50%;left:50%;transform:translate(-50%,-50%);z-index:0;user-select:none;}
+header{position:relative;z-index:10;background:linear-gradient(135deg,#0d1b2e,#1a2e4a88);border-bottom:1px solid #c9920a33;}
+.header-inner{max-width:700px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.header-cross{font-size:24px;filter:drop-shadow(0 0 8px #c9920a99);}
+.header-title{font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cream);letter-spacing:1px;}
+.back-btn{background:none;border:1px solid #c9920a44;border-radius:8px;padding:7px 14px;color:var(--muted);font-size:11px;font-family:'Cinzel',serif;cursor:pointer;transition:all .2s;text-decoration:none;letter-spacing:1px;}
+.back-btn:hover{border-color:var(--gold);color:var(--gold);}
+main{position:relative;z-index:10;max-width:700px;margin:0 auto;padding:36px 24px 80px;}
+.page-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:var(--cream);margin-bottom:6px;}
+.page-sub{font-size:14px;color:var(--muted);margin-bottom:28px;font-style:italic;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.full{grid-column:1/-1;}
+label{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-family:'Cinzel',serif;}
+input,select,textarea{background:#ffffff08;border:1px solid #c9920a2a;border-radius:10px;padding:11px 14px;color:var(--cream);font-size:14px;font-family:'EB Garamond',serif;outline:none;transition:border .2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c9920a18;}
+input::placeholder,textarea::placeholder{color:#5a5040;}
+textarea{resize:vertical;}
+select option{background:#0f1c33;}
+.btn{background:linear-gradient(135deg,#a67c00,var(--gold),#f0c040);color:#080e1c;border:none;border-radius:10px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Cinzel',serif;letter-spacing:2px;margin-top:8px;transition:opacity .2s,transform .15s;}
+.btn:hover{opacity:.9;transform:translateY(-1px);}
+.err{font-size:12px;color:var(--error);margin-top:4px;display:none;}
+.success-screen{display:none;text-align:center;padding:60px 20px;}
+.success-icon{font-size:56px;margin-bottom:16px;}
+.success-title{font-family:'Cinzel',serif;font-size:22px;color:var(--success);margin-bottom:8px;}
+.success-msg{font-size:15px;color:var(--muted);font-style:italic;margin-bottom:24px;}
+.admin-note{background:#c9920a11;border:1px solid #c9920a33;border-radius:10px;padding:14px 16px;margin-bottom:24px;font-size:13px;color:var(--muted);line-height:1.6;}
+.admin-note strong{color:var(--gold);}
+@media(max-width:600px){main{padding:24px 14px 60px;}.form-grid{grid-template-columns:1fr;}.field.full{grid-column:1;}.header-inner{padding:12px 14px;}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bg-cross">✝</div>
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <span class="header-cross">✝</span>
+      <div class="header-title">Register SCC</div>
+    </div>
+    <a href="index.html" class="back-btn">← Back</a>
+  </div>
+</header>
+<main>
+  <div id="form-section">
+    <div class="page-title">Register a Community</div>
+    <p class="page-sub">SCC Chairpersons — register your community details here. Rev Fr. Pius Kafero will review and approve.</p>
+    <div class="admin-note"><strong>Note:</strong> After submission, your SCC will be reviewed by <strong>Rev Fr. Pius Kafero MIDMN</strong> before it appears publicly on the finder.</div>
+    <div class="form-grid">
+      <div class="field full">
+        <label>Community Name *</label>
+        <input type="text" id="r-name" placeholder="e.g. St. Theresa's Community">
+        <div class="err" id="err-name">Required.</div>
+      </div>
+      <div class="field">
+        <label>Type *</label>
+        <select id="r-type">
+          <option value="">— Select Type —</option>
+          <option value="residential">Residential</option>
+          <option value="faculty"> Faculty</option>
+        </select>
+        <div class="err" id="err-type">Required.</div>
+      </div>
+      <div class="field">
+        <label>Zone / Location *</label>
+        <input type="text" id="r-zone" placeholder="e.g. Block A Hostel / Faculty of Science">
+        <div class="err" id="err-zone">Required.</div>
+      </div>
+      <div class="field">
+        <label>Meeting Day </label>
+        <select id="r-day">
+          <option value=""> Day </option>
+          <option>Sunday</option><option>Monday</option><option>Tuesday</option>
+          <option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+        </select>
+        <div class="err" id="err-day">Required.</div>
+      </div>
+      <div class="field">
+        <label>Meeting Time </label>
+        <input type="time" id="r-time">
+        <div class="err" id="err-time">Required.</div>
+      </div>
+      <div class="field">
+        <label>Chairperson Name </label>
+        <input type="text" id="r-chair" placeholder="Br. / Sis. Full Name">
+        <div class="err" id="err-chair">Required.</div>
+      </div>
+      <div class="field">
+        <label>Contact Phone </label>
+        <input type="tel" id="r-contact" placeholder="+256 7XX XXXXXX">
+        <div class="err" id="err-contact">Required.</div>
+      </div>
+      <div class="field">
+        <label>Number of Members</label>
+        <input type="number" id="r-members" placeholder="Approximate count" min="0">
+      </div>
+      <div class="field full">
+        <label>Brief Description</label>
+        <textarea id="r-desc" rows="3" placeholder="What is your community about? Charism, focus, activities…"></textarea>
+      </div>
+      <div class="field full">
+        <button class="btn" onclick="submitRegister()">&nbsp; Submit for Approval</button>
+      </div>
+    </div>
+  </div>
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon"></div>
+    <div class="success-title">Submitted for Approval</div>
+    <div class="success-msg">Your SCC has been submitted to Rev Fr. Pius Kafero MIDMN for review. It will appear on the finder once approved.</div>
+    <a href="index.html" class="btn" style="display:inline-block;text-decoration:none;padding:12px 28px;">← Back to SCCs</a>
+  </div>
+</main>
+<script>
+window.onload=function(){if(!sessionStorage.getItem("scc_user")){window.location.href="login.html";}};
+function req(id,errId,msg){const v=document.getElementById(id).value.trim();const e=document.getElementById(errId);if(!v){e.textContent=msg||"Required.";e.style.display="block";return false;}e.style.display="none";return true;}
+function submitRegister(){
+  let ok=true;
+  ok=req("r-name","err-name")&&ok;
+  ok=req("r-type","err-type","Please select a type.")&&ok;
+  ok=req("r-zone","err-zone")&&ok;
+  ok=req("r-day","err-day","Please select a day.")&&ok;
+  ok=req("r-time","err-time")&&ok;
+  ok=req("r-chair","err-chair")&&ok;
+  ok=req("r-contact","err-contact")&&ok;
+  if(!ok)return;
+  document.getElementById("form-section").style.display="none";
+  document.getElementById("success-screen").style.display="block";
+}
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

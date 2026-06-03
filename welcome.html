@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome – SCC Muni</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+  :root {
+    --gold: #c9920a;
+    --gold-light: #f0c040;
+    --navy: #080e1c;
+    --navy2: #0f1c33;
+    --cream: #f0e6cc;
+    --muted: #7a6e5f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: var(--navy);
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* Background */
+  .bg {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 85%, #1a3a5c33 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 85% 15%, #3a1a0a22 0%, transparent 60%),
+      var(--navy);
+  }
+  .bg-cross {
+    position: fixed; font-size: 500px; color: #c9920a07;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    z-index: 0; user-select: none;
+    animation: breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,100%{opacity:0.3;transform:translate(-50%,-50%) scale(1)}
+    50%{opacity:0.6;transform:translate(-50%,-50%) scale(1.03)}
+  }
+
+  /* Header */
+  header {
+    position: relative; z-index: 10;
+    background: linear-gradient(135deg, #0d1b2e, #1a2e4a88);
+    border-bottom: 1px solid #c9920a33;
+  }
+  .header-inner {
+    max-width: 960px; margin: 0 auto;
+    padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .header-cross { font-size: 28px; filter: drop-shadow(0 0 8px #c9920a99); }
+  .header-title {
+    font-family: 'Cinzel', serif; font-size: 18px;
+    font-weight: 700; color: var(--cream); letter-spacing: 1px;
+  }
+  .header-sub { font-size: 11px; color: var(--gold); letter-spacing: 2px; margin-top: 2px; }
+
+  .logout-btn {
+    background: none; border: 1px solid #c9920a44;
+    border-radius: 8px; padding: 8px 16px;
+    color: var(--muted); font-size: 12px;
+    font-family: 'Cinzel', serif; cursor: pointer;
+    transition: all 0.2s; letter-spacing: 1px;
+  }
+  .logout-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Main */
+  main { position: relative; z-index: 10; max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Welcome banner */
+  .welcome-banner {
+    text-align: center;
+    padding: 48px 24px 40px;
+    margin-bottom: 40px;
+    position: relative;
+    animation: fadeUp 0.8s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .welcome-banner::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 25%; right: 25%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .welcome-greeting {
+    font-size: 13px; color: var(--gold);
+    letter-spacing: 4px; text-transform: uppercase;
+    font-family: 'Cinzel', serif; margin-bottom: 12px;
+  }
+  .welcome-main {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 700; color: var(--cream);
+    line-height: 1.3; margin-bottom: 12px;
+  }
+  .welcome-main span { color: var(--gold-light); }
+  .welcome-verse {
+    font-size: 15px; color: var(--muted);
+    font-style: italic; max-width: 480px; margin: 0 auto;
+    line-height: 1.7;
+  }
+  .welcome-role {
+    display: inline-block;
+    background: #c9920a22; border: 1px solid #c9920a55;
+    border-radius: 20px; padding: 4px 16px;
+    font-size: 12px; color: var(--gold);
+    font-family: 'Cinzel', serif; letter-spacing: 2px;
+    margin-top: 16px;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin-bottom: 36px;
+    animation: fadeUp 0.9s 0.1s cubic-bezier(.22,1,.36,1) both;
+  }
+  .stat-card {
+    background: linear-gradient(135deg, #0f1c33dd, #080e1cdd);
+    border: 1px solid #c9920a2a;
+    border-radius: 14px; padding: 20px 16px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px #c9920a22; }
+  .stat-card::before {
+    content: ''; display: block;
+    height: 2px; margin-bottom: 14px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 2px;
+  }
+  .stat-number { font-family: 'Cinzel', serif; font-size: 32px; font-weight: 700; color: var(--gold-light); }
+  .stat-label  { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-top: 4px; font-family: 'Cinzel', serif; }
+
+  /* Nav cards */
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    animation: fadeUp 1s 0.2s cubic-bezier(.22,1,.36,1) both;
+  }
+  .nav-card {
+    background: linear-gradient(135deg, #0f1c33, #080e1c);
+    border: 1px solid #c9920a2a;
+    border-radius: 16px; padding: 28px 20px;
+    cursor: pointer; text-align: center;
+    text-decoration: none; color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: block; position: relative; overflow: hidden;
+  }
+  .nav-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 40px #c9920a33;
+  }
+  .nav-card-accent {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+  .nav-card-icon { font-size: 32px; margin-bottom: 12px; display: block; }
+  .nav-card-title {
+    font-family: 'Cinzel', serif; font-size: 14px;
+    font-weight: 600; color: var(--cream);
+    letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .nav-card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header-title { font-size: 15px; }
+    .header-sub   { display: none; }
+    .stats-row    { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .stat-number  { font-size: 24px; }
+    .stat-label   { font-size: 9px; }
+    .stat-card    { padding: 14px 8px; }
+    main          { padding: 24px 14px 60px; }
+    .welcome-banner { padding: 32px 12px 28px; }
+    .nav-grid     { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 380px) {
+    .stats-row { grid-template-columns: 1fr; }
+    .nav-grid  { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="bg-cross">✝</div>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <span class="header-cross">✝</span>
+      <div>
+        <div class="header-title">SCC Finder</div>
+        <div class="header-sub">MUNI UNIVERSITY CHAPLAINCY</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="logout()">↩ Sign Out</button>
+  </div>
+</header>
+
+<main>
+  <!-- Welcome Banner -->
+  <div class="welcome-banner">
+    <div class="welcome-greeting">✝ &nbsp; Peace be with you</div>
+    <h1 class="welcome-main">
+      Welcome to the<br>
+      <span>Small Christian Communities</span><br>
+      of Muni University
+    </h1>
+    <p class="welcome-verse">
+      "Where two or three gather in my name, there am I with them."<br>
+      <em>— Matthew 18:20</em>
+    </p>
+    <div class="welcome-role" id="role-badge"> Student</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-number">5</div>
+      <div class="stat-label">Active SCCs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">76</div>
+      <div class="stat-label">Members</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">5</div>
+      <div class="stat-label">Zones</div>
+    </div>
+  </div>
+
+  <!-- Navigation Cards -->
+  <div class="nav-grid">
+    <a href="index.html" class="nav-card">
+      <div class="nav-card-accent" style="background: linear-gradient(90deg,#f0b429,#c9920a)"></div>
+      <div class="nav-card-title">Browse SCCs</div>
+      <div class="nav-card-desc">Find and join a community near you</div>
+    </a>
+    <a href="index.html" class="nav-card">
+      <div class="nav-card-accent" style="background: linear-gradient(90deg,#48bb78,#1e4d3a)"></div>
+      <div class="nav-card-title">Register SCC</div>
+      <div class="nav-card-desc">Leaders — list your community here</div>
+    </a>
+    <a href="index.html" class="nav-card">
+      <div class="nav-card-accent" style="background: linear-gradient(90deg,#60a5fa,#1e3a5c)"></div>
+      <div class="nav-card-title">Zone Map</div>
+      <div class="nav-card-desc">See all zones across campus</div>
+    </a>
+    <a href="#" class="nav-card" id="admin-card" style="display:none">
+      <div class="nav-card-accent" style="background: linear-gradient(90deg,#e879f9,#4a1942)"></div>
+      <div class="nav-card-title">Admin Panel</div>
+      <div class="nav-card-desc">Manage all SCCs and students</div>
+    </a>
+  </div>
+</main>
+
+<script>
+  // Read session
+  const user = sessionStorage.getItem('scc_user') || 'Guest';
+  const role = sessionStorage.getItem('scc_role') || 'student';
+
+  // Role badge
+  const badges = { student: ' Student', leader: 'SCC Leader', admin: ' Administrator' };
+  document.getElementById('role-badge').textContent = badges[role] || 'Student';
+
+  // Show admin card if admin
+  if (role === 'admin') document.getElementById('admin-card').style.display = 'block';
+
+  function logout() {
+    sessionStorage.clear();
+    window.location.href = 'login.html';
+  }
+
+  // Redirect to login if no session
+  if (!sessionStorage.getItem('scc_user')) window.location.href = 'login.html';
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

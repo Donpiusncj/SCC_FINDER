@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCC Finder – Muni University</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+:root{--gold:#c9920a;--gold-light:#f0c040;--navy:#080e1c;--navy2:#0f1c33;--cream:#f0e6cc;--muted:#7a6e5f;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{min-height:100vh;background:var(--navy);font-family:'EB Garamond',Georgia,serif;color:var(--cream);}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 70% 50% at 15% 85%,#1a3a5c33 0%,transparent 60%),radial-gradient(ellipse 50% 70% at 85% 15%,#3a1a0a22 0%,transparent 60%),var(--navy);}
+.bg-cross{position:fixed;font-size:500px;color:#c9920a06;top:50%;left:50%;transform:translate(-50%,-50%);z-index:0;user-select:none;animation:breathe 7s ease-in-out infinite;}
+@keyframes breathe{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(1)}50%{opacity:.6;transform:translate(-50%,-50%) scale(1.03)}}
+
+header{position:relative;z-index:10;background:linear-gradient(135deg,#0d1b2e,#1a2e4a88);border-bottom:1px solid #c9920a33;}
+.header-inner{max-width:1000px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.header-cross{font-size:26px;filter:drop-shadow(0 0 8px #c9920a99);}
+.header-title{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:var(--cream);letter-spacing:1px;}
+.header-sub{font-size:10px;color:var(--gold);letter-spacing:2px;margin-top:2px;}
+.header-right{display:flex;align-items:center;gap:10px;}
+.logout-btn{background:none;border:1px solid #c9920a44;border-radius:8px;padding:7px 14px;color:var(--muted);font-size:11px;font-family:'Cinzel',serif;cursor:pointer;transition:all .2s;letter-spacing:1px;}
+.logout-btn:hover{border-color:var(--gold);color:var(--gold);}
+.user-badge{font-size:12px;color:var(--gold);font-family:'Cinzel',serif;letter-spacing:1px;}
+
+nav.tabs{position:relative;z-index:10;background:#0d1421;border-bottom:1px solid #c9920a22;overflow-x:auto;}
+.tabs-inner{max-width:1000px;margin:0 auto;padding:0 24px;display:flex;gap:0;}
+.tab-btn{background:none;border:none;cursor:pointer;padding:12px 18px;font-size:12px;color:var(--muted);border-bottom:2px solid transparent;font-family:'Cinzel',serif;font-weight:400;transition:all .2s;letter-spacing:1px;white-space:nowrap;}
+.tab-btn.active{color:var(--gold-light);border-bottom:2px solid var(--gold);font-weight:600;}
+.tab-count{background:#c9920a33;color:var(--gold);border-radius:10px;padding:1px 7px;font-size:10px;margin-left:5px;}
+
+main{position:relative;z-index:10;max-width:1000px;margin:0 auto;padding:28px 20px 80px;}
+
+/* Filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+.filter-bar input{flex:1 1 220px;background:#ffffff08;border:1px solid #c9920a2a;border-radius:9px;padding:10px 14px;color:var(--cream);font-size:14px;font-family:inherit;outline:none;transition:border .2s;}
+.filter-bar input:focus{border-color:var(--gold);}
+.filter-bar input::placeholder{color:#5a5040;}
+.filter-bar select{background:#0f1c33;border:1px solid #c9920a2a;border-radius:9px;padding:10px 12px;color:var(--cream);font-size:13px;font-family:inherit;cursor:pointer;outline:none;}
+.filter-bar select:focus{border-color:var(--gold);}
+
+/* SCC Grid */
+.scc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.scc-card{background:linear-gradient(145deg,#0f1c33ee,#080e1cee);border:1px solid #c9920a2a;border-radius:16px;padding:22px 18px;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden;}
+.scc-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px #c9920a22;border-color:#c9920a66;}
+.scc-card-bar{position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0;}
+.scc-type-badge{position:absolute;top:14px;right:14px;font-size:10px;font-family:'Cinzel',serif;letter-spacing:1px;padding:3px 10px;border-radius:20px;}
+.badge-residential{background:#1a3a5c;color:#60a5fa;border:1px solid #60a5fa44;}
+.badge-faculty{background:#1e4d3a;color:#48bb78;border:1px solid #48bb7844;}
+.scc-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--cream);margin-bottom:4px;margin-right:60px;line-height:1.3;}
+.scc-zone{font-size:12px;color:var(--muted);margin-bottom:12px;}
+.scc-desc{font-size:13px;color:#c8bca8;line-height:1.6;margin-bottom:14px;}
+.scc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:11px;}
+.scc-chairperson{font-size:12px;color:#c9a84c;border-top:1px solid #c9920a1a;padding-top:10px;margin-top:2px;}
+
+/* Empty state */
+.empty{text-align:center;padding:60px 20px;color:#5a5040;}
+.empty-icon{font-size:40px;margin-bottom:12px;}
+
+/* Detail overlay */
+.overlay{display:none;position:fixed;inset:0;z-index:100;background:#000000bb;backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.detail-card{background:linear-gradient(145deg,#0f1c33,#080e1c);border:1px solid #c9920a44;border-radius:20px;padding:36px 28px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:popIn .3s cubic-bezier(.22,1,.36,1);}
+@keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.detail-bar{height:3px;margin-bottom:22px;border-radius:2px;}
+.detail-name{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:var(--cream);margin-bottom:4px;}
+.detail-zone{font-size:13px;color:var(--muted);margin-bottom:16px;}
+.detail-desc{font-size:15px;color:#c8bca8;line-height:1.7;margin-bottom:22px;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
+.detail-item{background:#ffffff08;border-radius:10px;padding:12px 14px;}
+.detail-item-label{font-size:10px;color:var(--muted);letter-spacing:2px;font-family:'Cinzel',serif;margin-bottom:4px;}
+.detail-item-val{font-size:14px;color:var(--cream);font-weight:500;}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-primary{background:linear-gradient(135deg,#a67c00,var(--gold),#f0c040);color:#080e1c;border:none;border-radius:10px;padding:12px 24px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Cinzel',serif;letter-spacing:1px;text-decoration:none;display:inline-block;}
+.btn-secondary{background:none;border:1px solid #c9920a44;border-radius:10px;padding:12px 20px;font-size:13px;color:var(--muted);cursor:pointer;font-family:'Cinzel',serif;letter-spacing:1px;transition:all .2s;}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+.close-btn{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;transition:color .2s;}
+.close-btn:hover{color:var(--cream);}
+
+/* Responsive */
+@media(max-width:600px){
+  .header-inner{padding:12px 14px;}
+  .header-title{font-size:14px;}
+  .header-sub{display:none;}
+  .tabs-inner{padding:0 10px;}
+  .tab-btn{padding:10px 12px;font-size:11px;}
+  main{padding:20px 12px 60px;}
+  .scc-grid{grid-template-columns:1fr;}
+  .detail-card{padding:24px 16px;}
+  .detail-grid{grid-template-columns:1fr;}
+  .filter-bar{flex-direction:column;}
+  .filter-bar input,.filter-bar select{width:100%;}
+}
+@media(min-width:601px) and (max-width:768px){
+  .scc-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bg-cross">✝</div>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <span class="header-cross">✝</span>
+      <div>
+        <div class="header-title">SCC Finder</div>
+        <div class="header-sub">MUNI UNIVERSITY CHAPLAINCY — REV FR. PIUS KAFERO MIDMN</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="user-badge" id="user-badge"></span>
+      <button class="logout-btn" onclick="logout()">↩ Sign Out</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="switchTab('all',this)">All SCCs <span class="tab-count">20</span></button>
+    <button class="tab-btn" onclick="switchTab('residential',this)">Residential <span class="tab-count">14</span></button>
+    <button class="tab-btn" onclick="switchTab('faculty',this)"> Faculty <span class="tab-count">6</span></button>
+    <button class="tab-btn" onclick="window.location.href='register-scc.html'">Register SCC</button>
+    <button class="tab-btn" onclick="window.location.href='join-scc.html'">Join SMALL CHRISTIAN COMMUNITY</button>
+    <button class="tab-btn" onclick="window.location.href='map.html'"> Zone Map</button>
+  </div>
+</nav>
+
+<main>
+  <div class="filter-bar">
+    <input type="text" id="search" placeholder="Search by name, chairperson, or description…" oninput="renderCards()">
+    <select id="filter-day" onchange="renderCards()">
+      <option value="All">All Days</option>
+      <option>Sunday</option><option>Monday</option><option>Tuesday</option>
+      <option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+    </select>
+  </div>
+  <div class="scc-grid" id="scc-grid"></div>
+</main>
+
+<!-- Detail overlay -->
+<div class="overlay" id="overlay" onclick="closeOverlay(event)">
+  <div class="detail-card" id="detail-card">
+    <button class="close-btn" onclick="closeDetail()">✕</button>
+    <div class="detail-bar" id="d-bar"></div>
+    <div class="detail-name" id="d-name"></div>
+    <div class="detail-zone" id="d-zone"></div>
+    <div class="detail-desc" id="d-desc"></div>
+    <div class="detail-grid">
+      <div class="detail-item"><div class="detail-item-label">Meeting Day</div><div class="detail-item-val" id="d-day"></div></div>
+      <div class="detail-item"><div class="detail-item-label">Meeting Time</div><div class="detail-item-val" id="d-time"></div></div>
+      <div class="detail-item"><div class="detail-item-label">Chairperson</div><div class="detail-item-val" id="d-chair"></div></div>
+      <div class="detail-item"><div class="detail-item-label">Contact</div><div class="detail-item-val" id="d-contact"></div></div>
+      <div class="detail-item"><div class="detail-item-label">Members</div><div class="detail-item-val" id="d-members"></div></div>
+      <div class="detail-item"><div class="detail-item-label">Type</div><div class="detail-item-val" id="d-type"></div></div>
+    </div>
+    <div class="detail-actions">
+      <a href="join-scc.html" class="btn-primary" id="d-join">Join This SMALL CHRISTIAN COMMUNITY</a>
+      <button class="btn-secondary" onclick="closeDetail()">← Back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SCCS = [
+  // ── RESIDENTIAL (14) ──
+  {id:1,name:"St. Peter's Community",type:"residential",zone:"Residential – Block A",day:"Sunday",time:"16:00",chair:"Br. James Okello",contact:"+256 701 000001",members:18,desc:"A community of faith built on the rock — rooted in scripture and weekly fellowship."},
+  {id:2,name:"St. Paul's Fraternity",type:"residential",zone:"Residential – Block B",day:"Wednesday",time:"18:30",chair:"Br. Andrew Onen",contact:"+256 701 000002",members:15,desc:"Inspired by the great apostle — bold in faith, strong in service."},
+  {id:3,name:"St. Mary's Circle",type:"residential",zone:"Residential – Block C",day:"Thursday",time:"19:00",chair:"Sis. Grace Ampio",contact:"+256 701 000003",members:22,desc:"Centred on Marian devotion and the rosary. Welcoming to all students."},
+  {id:4,name:"Holy Family Community",type:"residential",zone:"Residential – Block D",day:"Saturday",time:"10:00",chair:"Br. Michael Atim",contact:"+256 701 000004",members:12,desc:"Modelled on the Holy Family — nurturing, prayerful and united."},
+  {id:5,name:"St. John's Fellowship",type:"residential",zone:"Residential – Block E",day:"Friday",time:"17:30",chair:"Sis. Lydia Auma",contact:"+256 701 000005",members:20,desc:"The beloved disciple inspires this community of love and Scripture study."},
+  {id:6,name:"St. Luke's Community",type:"residential",zone:"Residential – Block F",day:"Sunday",time:"15:00",chair:"Br. Emmanuel Drichi",contact:"+256 701 000006",members:16,desc:"Guided by the healing spirit of St. Luke — prayer, care and community."},
+  {id:7,name:"St. Matthew's Group",type:"residential",zone:"Residential – Block G",day:"Tuesday",time:"18:00",chair:"Sis. Patience Ayiko",contact:"+256 701 000007",members:14,desc:"Called like Matthew — from wherever you are, you are welcome here."},
+  {id:8,name:"St. Mark's Brotherhood",type:"residential",zone:"Residential – Block H",day:"Wednesday",time:"17:00",chair:"Br. David Aluma",contact:"+256 701 000008",members:19,desc:"Swift and bold like the Gospel of Mark — a vibrant, active community."},
+  {id:9,name:"St. Thomas Community",type:"residential",zone:"Residential – Block I",day:"Thursday",time:"18:30",chair:"Br. Francis Oryem",contact:"+256 701 000009",members:11,desc:"From doubt to faith — a community for seekers and believers alike."},
+  {id:10,name:"St. Andrew's Circle",type:"residential",zone:"Residential – Block J",day:"Saturday",time:"09:00",chair:"Sis. Immaculate Adiru",contact:"+256 701 000010",members:17,desc:"The first called — a community eager to bring others to Christ."},
+  {id:11,name:"St. Jude's Community",type:"residential",zone:"Residential – Block K",day:"Sunday",time:"17:00",chair:"Br. Patrick Avua",contact:"+256 701 000011",members:13,desc:"Patron of hopeful causes — a community of perseverance and prayer."},
+  {id:12,name:"St. Philip's Fellowship",type:"residential",zone:"Residential – Block L",day:"Monday",time:"18:00",chair:"Sis. Josephine Olubo",contact:"+256 701 000012",members:15,desc:"Show us the Father and that will be enough — a contemplative community."},
+  {id:13,name:"St. Bartholomew's Group",type:"residential",zone:"Residential – Block M",day:"Friday",time:"18:00",chair:"Br. Simon Obitre",contact:"+256 701 000013",members:10,desc:"A small but dedicated group committed to deep faith and friendship."},
+  {id:14,name:"St. James Community",type:"residential",zone:"Residential – Block N",day:"Tuesday",time:"17:30",chair:"Sis. Consolata Eriku",contact:"+256 701 000014",members:16,desc:"Faith without works is dead — a community of action and prayer."},
+  
+  // ── FACULTY (6) ──
+  {id:15,name:"Technoscience SCC",type:"faculty",zone:"Faculty of Technoscience",day:"Thursday",time:"13:00",chair:"Rep. TBA",contact:"TBA",members:0,desc:"For students of the Faculty of Technoscience — faith and innovation together."},
+  {id:16,name:"Management Science SCC",type:"faculty",zone:"Faculty of Management Science",day:"Wednesday",time:"13:00",chair:"Rep. TBA",contact:"TBA",members:0,desc:"For students of Management Science — leading with values and faith."},
+  {id:17,name:"Health Science SCC",type:"faculty",zone:"Faculty of Health Science",day:"Tuesday",time:"13:00",chair:"Rep. TBA",contact:"TBA",members:0,desc:"For Health Science students — called to heal body and soul."},
+  {id:18,name:"Science SCC",type:"faculty",zone:"Faculty of Science",day:"Monday",time:"13:00",chair:"Rep. TBA",contact:"TBA",members:0,desc:"For Science faculty students — exploring God's creation through faith and knowledge."},
+  {id:19,name:"Education SCC",type:"faculty",zone:"Faculty of Education",day:"Friday",time:"13:00",chair:"Rep. TBA",contact:"TBA",members:0,desc:"For Education students — teaching with faith, shaping the next generation."},
+  {id:20,name:"Agriculture SCC",type:"faculty",zone:"Faculty of Agriculture",day:"Thursday",time:"13:30",chair:"Rep. TBA",contact:"TBA",members:0,desc:"For Law students — justice, truth and faith walking together."},
+];
+
+const ZONE_COLORS = {
+  residential:["#1a3a5c","#60a5fa"],
+  faculty:["#1e4d3a","#48bb78"],
+};
+
+let currentTab = "all";
+
+function formatTime(t){
+  if(!t||t==="TBA")return t||"TBA";
+  const [h,m]=t.split(":").map(Number);
+  return `${h%12||12}:${m.toString().padStart(2,"0")} ${h>=12?"PM":"AM"}`;
+}
+
+function chipHTML(icon,text,color){
+  return `<span class="chip" style="background:${color}18;color:${color}">${icon} ${text}</span>`;
+}
+
+function renderCards(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const day=document.getElementById("filter-day").value;
+  const grid=document.getElementById("scc-grid");
+
+  const list=SCCS.filter(s=>{
+    if(currentTab!=="all"&&s.type!==currentTab)return false;
+    if(day!=="All"&&s.day!==day)return false;
+    if(q&&!s.name.toLowerCase().includes(q)&&!s.chair.toLowerCase().includes(q)&&!s.desc.toLowerCase().includes(q))return false;
+    return true;
+  });
+
+  if(!list.length){
+    grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-icon"></div><div>No communities match your search.</div></div>`;
+    return;
+  }
+
+  const [bg,accent]=ZONE_COLORS[list[0]?.type]||ZONE_COLORS.residential;
+
+  grid.innerHTML=list.map(s=>{
+    const [sbg,sacc]=ZONE_COLORS[s.type];
+    return `<div class="scc-card" onclick="openDetail(${s.id})">
+      <div class="scc-card-bar" style="background:linear-gradient(90deg,${sacc},transparent)"></div>
+      <span class="scc-type-badge ${s.type==='residential'?'badge-residential':'badge-faculty'}">${s.type==='residential'?' Residential':' Faculty'}</span>
+      <div class="scc-name">${s.name}</div>
+      <div class="scc-zone">${s.zone}</div>
+      <div class="scc-desc">${s.desc}</div>
+      <div class="scc-chips">
+        ${chipHTML(s.day,sacc)}
+        ${chipHTML(formatTime(s.time),sacc)}
+        ${s.members?chipHTML(s.members+" members",sacc):""}
+      </div>
+      <div class="scc-chairperson">{s.chair}</div>
+    </div>`;
+  }).join("");
+}
+
+function switchTab(tab,btn){
+  currentTab=tab;
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCards();
+}
+
+function openDetail(id){
+  const s=SCCS.find(x=>x.id===id);
+  if(!s)return;
+  const [,sacc]=ZONE_COLORS[s.type];
+  document.getElementById("d-bar").style.background=`linear-gradient(90deg,${sacc},transparent)`;
+  document.getElementById("d-name").textContent=s.name;
+  document.getElementById("d-zone").textContent=s.zone;
+  document.getElementById("d-desc").textContent=s.desc;
+  document.getElementById("d-day").textContent=s.day;
+  document.getElementById("d-time").textContent=formatTime(s.time);
+  document.getElementById("d-chair").textContent=s.chair;
+  document.getElementById("d-contact").textContent=s.contact;
+  document.getElementById("d-members").textContent=s.members||"Not yet recorded";
+  document.getElementById("d-type").textContent=s.type==="residential"?"🏠 Residential":"🎓 Faculty";
+  document.getElementById("d-join").href=`join-scc.html?id=${s.id}&name=${encodeURIComponent(s.name)}`;
+  document.getElementById("overlay").classList.add("open");
+}
+
+function closeDetail(){document.getElementById("overlay").classList.remove("open");}
+function closeOverlay(e){if(e.target===document.getElementById("overlay"))closeDetail();}
+
+function logout(){sessionStorage.clear();window.location.href="login.html";}
+
+// Session check
+window.onload=function(){
+  if(!sessionStorage.getItem("scc_user")){window.location.href="login.html";return;}
+  const role=sessionStorage.getItem("scc_role")||"student";
+  const badges={student:"🎓 Student",leader:"✝ SCC Leader",admin:" Admin"};
+  document.getElementById("user-badge").textContent=badges[role]||"";
+  renderCards();
+};
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

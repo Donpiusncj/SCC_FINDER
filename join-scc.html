@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join an SCC – Muni University</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+:root{--gold:#c9920a;--gold-light:#f0c040;--navy:#080e1c;--cream:#f0e6cc;--muted:#7a6e5f;--error:#e05252;--success:#48bb78;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{min-height:100vh;background:var(--navy);font-family:'EB Garamond',Georgia,serif;color:var(--cream);}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 70% 50% at 20% 80%,#1a3a5c33,transparent 60%),var(--navy);}
+.bg-cross{position:fixed;font-size:500px;color:#c9920a06;top:50%;left:50%;transform:translate(-50%,-50%);z-index:0;user-select:none;}
+
+header{position:relative;z-index:10;background:linear-gradient(135deg,#0d1b2e,#1a2e4a88);border-bottom:1px solid #c9920a33;}
+.header-inner{max-width:700px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.header-cross{font-size:24px;filter:drop-shadow(0 0 8px #c9920a99);}
+.header-title{font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cream);letter-spacing:1px;}
+.back-btn{background:none;border:1px solid #c9920a44;border-radius:8px;padding:7px 14px;color:var(--muted);font-size:11px;font-family:'Cinzel',serif;cursor:pointer;transition:all .2s;text-decoration:none;letter-spacing:1px;}
+.back-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+main{position:relative;z-index:10;max-width:700px;margin:0 auto;padding:36px 24px 80px;}
+
+.page-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:var(--cream);margin-bottom:6px;}
+.page-sub{font-size:14px;color:var(--muted);margin-bottom:28px;font-style:italic;}
+
+.selected-scc{background:linear-gradient(135deg,#1a3a5c,#0f1c33);border:1px solid #60a5fa44;border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+.selected-scc-label{font-size:11px;color:var(--muted);letter-spacing:2px;font-family:'Cinzel',serif;margin-bottom:3px;}
+.selected-scc-name{font-family:'Cinzel',serif;font-size:15px;color:#60a5fa;font-weight:600;}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.full{grid-column:1/-1;}
+label{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-family:'Cinzel',serif;}
+input,select{background:#ffffff08;border:1px solid #c9920a2a;border-radius:10px;padding:11px 14px;color:var(--cream);font-size:14px;font-family:'EB Garamond',serif;outline:none;transition:border .2s,box-shadow .2s;}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c9920a18;}
+input::placeholder{color:#5a5040;}
+select option{background:#0f1c33;}
+
+.btn{background:linear-gradient(135deg,#a67c00,var(--gold),#f0c040);color:#080e1c;border:none;border-radius:10px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Cinzel',serif;letter-spacing:2px;margin-top:8px;transition:opacity .2s,transform .15s;}
+.btn:hover{opacity:.9;transform:translateY(-1px);}
+
+.success-screen{display:none;text-align:center;padding:60px 20px;}
+.success-icon{font-size:56px;margin-bottom:16px;}
+.success-title{font-family:'Cinzel',serif;font-size:22px;color:var(--success);margin-bottom:8px;}
+.success-msg{font-size:15px;color:var(--muted);font-style:italic;margin-bottom:24px;}
+
+.err{font-size:12px;color:var(--error);margin-top:4px;display:none;}
+
+@media(max-width:600px){
+  main{padding:24px 14px 60px;}
+  .form-grid{grid-template-columns:1fr;}
+  .field.full{grid-column:1;}
+  .header-inner{padding:12px 14px;}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bg-cross">✝</div>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <span class="header-cross">✝</span>
+      <div class="header-title">Join an SCC</div>
+    </div>
+    <a href="index.html" class="back-btn">← Back</a>
+  </div>
+</header>
+
+<main>
+  <div id="form-section">
+    <div class="page-title">Join a Community</div>
+    <p class="page-sub">Fill in your details below. Your information will be recorded with the chaplaincy.</p>
+
+    <div class="selected-scc" id="selected-scc-box" style="display:none">
+      <span style="font-size:24px">✝</span>
+      <div>
+        <div class="selected-scc-label">Joining</div>
+        <div class="selected-scc-name" id="selected-scc-name">—</div>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field full">
+        <label>Select SCC *</label>
+        <select id="scc-select">
+          <option value="">— Choose your SCC —</option>
+          <optgroup label=" Residential SCCs">
+            <option value="1">St. Peter's Community</option>
+            <option value="2">St. Paul's Fraternity</option>
+            <option value="3">St. Mary's Circle</option>
+            <option value="4">Holy Family Community</option>
+            <option value="5">St. John's Fellowship</option>
+            <option value="6">St. Luke's Community</option>
+            <option value="7">St. Matthew's Group</option>
+            <option value="8">St. Mark's Brotherhood</option>
+            <option value="9">St. Thomas Community</option>
+            <option value="10">St. Andrew's Circle</option>
+            <option value="11">St. Jude's Community</option>
+            <option value="12">St. Philip's Fellowship</option>
+            <option value="13">St. Bartholomew's Group</option>
+            <option value="14">St. James Community</option>
+          </optgroup>
+          <optgroup label=" Faculty SCCs">
+            <option value="15">Technoscience SCC</option>
+            <option value="16">Management Science SCC</option>
+            <option value="17">Health Science SCC</option>
+            <option value="18">Science SCC</option>
+            <option value="19">Education SCC</option>
+            <option value="20">Law SCC</option>
+          </optgroup>
+        </select>
+        <div class="err" id="err-scc">Please select  SCC.</div>
+      </div>
+
+      <div class="field">
+        <label>Full Name </label>
+        <input type="text" id="f-name" placeholder="Your full name">
+        <div class="err" id="err-name">Required.</div>
+      </div>
+
+      <div class="field">
+        <label>Registration Number </label>
+        <input type="text" id="f-reg" placeholder="e.g. MU/BIS/2023/001">
+        <div class="err" id="err-reg">Required.</div>
+      </div>
+
+      <div class="field">
+        <label>Faculty </label>
+        <select id="f-faculty">
+          <option value="">— Select Faculty —</option>
+          <option>Faculty of Technoscience</option>
+          <option>Faculty of Management Science</option>
+          <option>Faculty of Health Science</option>
+          <option>Faculty of Science</option>
+          <option>Faculty of Education</option>
+          <option>Faculty of Agriculture</option>
+        </select>
+        <div class="err" id="err-faculty">Required.</div>
+      </div>
+
+      <div class="field">
+        <label>Year of Study *</label>
+        <select id="f-year">
+          <option value="">— Year —</option>
+          <option>Year 1</option>
+          <option>Year 2</option>
+          <option>Year 3</option>
+          <option>Year 4</option>
+          <option>Year 5</option>
+        </select>
+        <div class="err" id="err-year">Required.</div>
+      </div>
+
+      <div class="field">
+        <label>Phone Number </label>
+        <input type="tel" id="f-phone" placeholder="+256 7XX XXXXXX">
+        <div class="err" id="err-phone">Required.</div>
+      </div>
+
+      <div class="field">
+        <label>Gender</label>
+        <select id="f-gender">
+          <option value="">— Select —</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <button class="btn" onclick="submitJoin()"> &nbsp; Submit & Join SCC</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">🕊️</div>
+    <div class="success-title">Welcome to the Community!</div>
+    <div class="success-msg" id="success-msg">You have successfully joined your SCC. May God bless your journey.</div>
+    <a href="index.html" class="btn" style="display:inline-block;text-decoration:none;padding:12px 28px;">← Back to SCCs</a>
+  </div>
+</main>
+
+<script>
+// Pre-fill SCC from URL params
+window.onload = function(){
+  if(!sessionStorage.getItem("scc_user")){window.location.href="login.html";return;}
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id"), name = params.get("name");
+  if(id){
+    document.getElementById("scc-select").value = id;
+    document.getElementById("selected-scc-name").textContent = decodeURIComponent(name||"");
+    document.getElementById("selected-scc-box").style.display = "flex";
+  }
+  document.getElementById("scc-select").addEventListener("change", function(){
+    const opt = this.options[this.selectedIndex];
+    if(opt.value){
+      document.getElementById("selected-scc-name").textContent = opt.text;
+      document.getElementById("selected-scc-box").style.display = "flex";
+    }
+  });
+};
+
+function req(id,errId,msg){
+  const v = document.getElementById(id).value.trim();
+  const e = document.getElementById(errId);
+  if(!v){ e.textContent=msg||"Required."; e.style.display="block"; return false; }
+  e.style.display="none"; return true;
+}
+
+function submitJoin(){
+  let ok = true;
+  ok = req("scc-select","err-scc","Please select an SCC.") && ok;
+  ok = req("f-name","err-name","Please enter your full name.") && ok;
+  ok = req("f-reg","err-reg","Please enter your registration number.") && ok;
+  ok = req("f-faculty","err-faculty","Please select your faculty.") && ok;
+  ok = req("f-year","err-year","Please select your year.") && ok;
+  ok = req("f-phone","err-phone","Please enter your phone number.") && ok;
+  if(!ok) return;
+
+  const name = document.getElementById("f-name").value.trim();
+  const sccName = document.getElementById("scc-select").options[document.getElementById("scc-select").selectedIndex].text;
+
+  // Save to localStorage (later Django will handle this via POST)
+  const students = JSON.parse(localStorage.getItem("scc_students")||"[]");
+  students.push({
+    name, reg: document.getElementById("f-reg").value.trim(),
+    faculty: document.getElementById("f-faculty").value,
+    year: document.getElementById("f-year").value,
+    phone: document.getElementById("f-phone").value.trim(),
+    gender: document.getElementById("f-gender").value,
+    scc: sccName, joined: new Date().toISOString()
+  });
+  localStorage.setItem("scc_students", JSON.stringify(students));
+
+  document.getElementById("success-msg").textContent = `${name}, you have successfully joined ${sccName}. May God bless your journey.`;
+  document.getElementById("form-section").style.display = "none";
+  document.getElementById("success-screen").style.display = "block";
+}
+</script>
+<script src="theme.js"></script>
+</body>
+</html>
